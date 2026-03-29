@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Forever?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --accent: #ff2d55;
+            --bg: #030303;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+        }
+
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            z-index: 20;
+        }
+
+        .photo-slot {
+            width: 100%;
+            height: 200px;
+            background: rgba(20, 20, 20, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #333;
+        }
+
+        #no-btn {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .music-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 45, 85, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 45, 85, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, 0); }
+        }
+
+        .btn-glow {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <audio id="bgMusic" loop>
+        <source src="https://mr-jat.in/dlod/6943?&volume=75&showstop=1&showvolume=1" type="audio/mpeg">
+    </audio>
+
+    <div class="music-bar glass p-3 flex items-center gap-3">
+        <button onclick="toggleMusic()" class="text-white hover:text-pink-500 transition-colors">
+            <span id="musicIcon">🎵</span>
+        </button>
+        <span class="text-[10px] uppercase tracking-tighter opacity-50">Beetu Da Besttt</span>
+    </div>
+
+    <div id="page0" class="page active">
+        <div class="text-center">
+            <h1 class="text-4xl font-light tracking-[0.3em] mb-12 opacity-60">DEAR BEETU ♥♥</h1>
+            <button onclick="startJourney()" class="glass px-12 py-5 text-xl font-semibold btn-glow hover:bg-white hover:text-black transition-all duration-500">
+                Click Karo aage chalo 🥰
+            </button>
+        </div>
+    </div>
+
+    <div id="page1" class="page">
+        <h2 class="text-4xl font-extrabold mb-12 text-pink-500">How it started...</h2>
+        <div class="space-y-6 max-w-lg">
+            <div class="flex gap-6 items-center">
+                <div class="text-pink-500 font-bold text-2xl">01</div>
+                <div class="glass p-4 w-full">The First Time we met in skribbl, tab se hi mujhe interest aagya tha aap pe 🥰.</div>
+            </div>
+            <div class="flex gap-6 items-center">
+                <div class="text-pink-500 font-bold text-2xl">02</div>
+                <div class="glass p-4 w-full">Skribbl pe ek dusre ko dhundte rhe hum 😂, jab aap miljate to dil ko sukoon milta tha .</div>
+            </div>
+            <div class="flex gap-6 items-center">
+                <div class="text-pink-500 font-bold text-2xl">03</div>
+                <div class="glass p-4 w-full">Fir Aapne insta diya , tabse ab tak ka safar toh ekdum achaaa chal raha hai aur chalta rahe 😭♥</div>
+            </div>
+             
+        </div>
+        <button onclick="nextPage(2)" class="mt-12 opacity-50 hover:opacity-100 transition-opacity uppercase tracking-widest text-sm">Next Chapter ↓</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1 class="text-3xl font-bold mb-8">Meri Aankhein khuli rakh dene wali photos 🥰👉👈♥</h1>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl w-full px-20">
+            <img src = "D:\beetu\beety5.jpg" class= "w-full h-auto rounded-lg">
+            <img src = "D:\beetu\beety44.jpg" class= "w-full h-auto rounded-lg">
+            <img src = "D:\beetu\beety6.jpg" class= "w-full h-auto rounded-lg">
+            <img src = "D:\beetu\beety2.jpg" class= "w-full h-auto rounded-lg">
+            <img src = "D:\beetu\beety3.jpg" class= "w-full h-auto rounded-lg">
+            <img src = "D:\beetu\beety7.jpg" class= "w-full h-auto rounded-lg">
+        </div>
+        <button onclick="nextPage(3)" class="mt-8 glass px-6 py-2">Aageeee 😁🥰...</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="max-w-xl text-center">
+            <h2 class="text-3xl font-bold mb-6 text-pink-400">Aapko Pata hai ?</h2>
+            <p class="text-lg text-gray-300 leading-relaxed italic">
+                Maine apni 19 saal ki zindagi me aap se achi ldki nhi dekhi kabhi 😭. Mujhe toh ladkiyo pe kabhi bharosa hi nhi tha,lekin aap se game me mila baatein kari toh laga hayeeee kitti pyaari hai.fir jab insta pe add kiye ek dusre ko uske baad se toh matlab aisa tha ki she is the one for me 😭.
+pata nhi kaise aapse baat karna meri aadat ban gyi. Uss din tumse skribbl me milna ek coincidence tha , par ab vo coincidence mai chahta hu zindagi bhar tak ke safar me badal jaye 🥰. log kehte hai online wali chizen real nhi hoti, aap aur mai sab ko galat prove kar ke dikhayenge 😭🌹. Wifey material ho aaap , meri kuchupuchu
+meri rasmalaii meri jaanuu meri sohniyeeee meri heeriye mai tenu umar bhar pyaar devaangaaa 😭😭😭. Mai perfection ke piche nahi bhagta , mujhe bas ek aisi ladki chahiye jo mera khayal rakhe zindagi bhar aur mera sath nibhaye.Mai bhi perfect nahi hu na shayad ho paunga , par itna keh sakta hu ki aapko kabhi akela feel nahi hone dunga.
+aap meri ice cream bhi chiin ke kha lena khushi khushi de denge 🥰😂.Baby mujhe kabhi bhi chodh ke mat jana 😭 mai varna fir kabhi ladki jaat pe bharosa nahi kar paunga. Meri andheri zindagi me ujala banke ek pari aaye ho aap 😭 mai aapko kho nhi skta bilkul bhi . Humne roj sath raat ko ice cream lene bhi to jana hai 🥰. Mai shabdo me bayan nahi kar sakta
+kitne important ho aap mere liye.Aage jane se pehle itna keh du ki you are my everything 🥰.ILYSM   
+            </p>
+        </div>
+        <button onclick="nextPage(4)" class="mt-12 text-gray-500 hover:text-white">Baby jara inke answers dena 🥰... ↓</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="glass p-10 max-w-md w-full text-center">
+            <h3 class="text-pink-500 uppercase tracking-widest text-sm mb-4">Question 01</h3>
+            <p class="text-xl mb-8 font-semibold">Zindagi bhar ka sath doge? (Be honest!)</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="nextPage(5)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">YESSSS...</button>
+                <button onclick="nextPage(5)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">Saato janam tak </button>
+                 <button onclick="alert('Nice try! 😉')" class="glass p-4 hover:bg-white/5 opacity-50">Nahi !!! </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <div class="glass p-10 max-w-md w-full text-center">
+            <h3 class="text-pink-500 uppercase tracking-widest text-sm mb-4">Question 02</h3>
+            <p class="text-xl mb-8 font-semibold">Roz ice cream lene late night drive par chaloge 🥰?</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="nextPage(6)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">Yesss , goldie ko bhi leke jayenge 🥰 </button>
+                <button onclick="nextPage(6)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">Yesss , aur aapki shirt pe bhi lagaungi 😎</button>  
+                 <button onclick="alert('Nice try! 😉')" class="glass p-4 hover:bg-white/5 opacity-50">Chupchap Paidal chaloge 😎</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page6" class="page">
+        <div class="glass p-10 max-w-md w-full text-center">
+            <h3 class="text-pink-500 uppercase tracking-widest text-sm mb-4">Question 03</h3>
+            <p class="text-xl mb-8 font-semibold">Mujhe hamesha chote baby ki tarah treat karoge 😎🥰?</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="nextPage(7)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">Ofcourse😎</button>
+                <button onclick="nextPage(7)" class="glass p-4 hover:bg-pink-500/20 transition-all text-sm">Kissi bhi dungi bohott saarii 🥰</button>
+                
+            </div>
+        </div>
+    </div>
+
+    <div id="page7" class="page">
+        <h2 class="text-2xl font-bold mb-8">One last check...</h2>
+        <div class="glass p-10 max-w-md w-full text-center">
+            <p class="text-xl mb-6">Are you ready for a lifetime of adventures, bad jokes, and endless love?</p>
+            <div class="flex flex-col gap-4">
+                <button onclick="nextPage(8)" class="glass p-4 hover:bg-white/10 transition-all">Yes, a thousand times yes!</button>
+                <button onclick="alert('Nice try! 😉')" class="glass p-4 hover:bg-white/5 opacity-50"> Nope  (😒😒😒🥺😑😑!)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page8" class="page">
+        <div class="mb-10 text-center">
+            <p class="uppercase tracking-widest text-pink-500 mb-2">The Final Question</p>
+            <h1 style="font-family: 'Dancing Script', cursive;" class="text-7xl md:text-9xl mb-12">Will you be mine forever?</h1>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 items-center justify-center w-full min-h-[200px]">
+            <button onclick="fireConfetti()" class="bg-white text-black px-16 py-6 rounded-full font-black text-2xl shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:scale-110 active:scale-90 transition-all z-50">
+                YES!
+            </button>
+            <button id="no-btn" class="border border-white/10 px-10 py-4 rounded-full font-bold text-white/30 cursor-default">
+                No
+            </button>
+        </div>
+    </div>
+
+    <div id="page9" class="page bg-[#000]">
+        <h2 style="font-family: 'Dancing Script', cursive;" class="text-8xl text-pink-500 mb-4 text-center">OMG BEETU SAID YESSS</h2>
+        <p class="text-gray-800 tracking-widest uppercase">Ab agar chodh ke gye fir dekhna 🥰💅. I love you so much baby</p>
+    </div>
+
+    <script>
+        // BACKGROUND LOGIC (Alive)
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 100 };
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.baseOpacity = Math.random() * 0.5 + 0.1;
+                this.opacity = this.baseOpacity;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 100; i++) particles.push(new Particle());
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        init();
+
+        // CORE LOGIC
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) music.pause(); else music.play();
+            isPlaying = !isPlaying;
+            document.getElementById('musicIcon').innerText = isPlaying ? '🎵' : '🔇';
+        }
+
+        function startJourney() {
+            music.play();
+            isPlaying = true;
+            nextPage(1);
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+                p.style.transform = "translateY(-20px)";
+            });
+            const activePage = document.getElementById('page' + num);
+            activePage.classList.add('active');
+            activePage.style.transform = "translateY(0)";
+        }
+
+        const noBtn = document.getElementById('no-btn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        function fireConfetti() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            setTimeout(() => nextPage(9), 1000);
+        }
+    </script>
+
+<style>
+/* PAGE ENTRY ANIMATION */
+.page {
+  transform: scale(0.95) translateY(40px);
+}
+
+.page.active {
+  animation: pageEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* TEXT ANIMATION */
+h1, h2, h3, p {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page.active h1,
+.page.active h2,
+.page.active h3,
+.page.active p {
+  animation: textFade 0.8s ease forwards;
+}
+
+.page.active h1 { animation-delay: 0.2s; }
+.page.active h2 { animation-delay: 0.3s; }
+.page.active h3 { animation-delay: 0.4s; }
+.page.active p { animation-delay: 0.5s; }
+
+@keyframes textFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* IMAGE ANIMATION */
+.page img {
+  opacity: 0;
+  transform: scale(0.8) rotate(-2deg);
+}
+
+.page.active img {
+  animation: imagePop 0.6s ease forwards;
+}
+
+.page.active img:nth-child(1) { animation-delay: 0.2s; }
+.page.active img:nth-child(2) { animation-delay: 0.3s; }
+.page.active img:nth-child(3) { animation-delay: 0.4s; }
+.page.active img:nth-child(4) { animation-delay: 0.5s; }
+.page.active img:nth-child(5) { animation-delay: 0.6s; }
+.page.active img:nth-child(6) { animation-delay: 0.7s; }
+
+@keyframes imagePop {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* BUTTON HOVER UPGRADE */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* FINAL PAGE GLOW */
+#page9 h1 {
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from {
+    text-shadow: 0 0 10px #ff2d55, 0 0 20px #ff2d55;
+  }
+  to {
+    text-shadow: 0 0 30px #ff2d55, 0 0 60px #ff2d55;
+  }
+}
+</style>
+
+<script>
+// re-trigger animation on page change
+const originalNextPage = nextPage;
+
+nextPage = function(num) {
+  originalNextPage(num);
+
+  const page = document.getElementById('page' + num);
+
+  // force reflow to restart animation
+  page.style.animation = 'none';
+  page.offsetHeight;
+  page.style.animation = null;
+};
+</script>
+
+</body>
+</html>
